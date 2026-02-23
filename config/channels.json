@@ -1,0 +1,32 @@
+{
+  "channels": [
+    {
+      "id": "UCBa659QWEk1AI4Tg--mrJ2A",
+      "name": "Tom Scott",
+      "category": "education",
+      "language": "en",
+      "style": "解说类",
+      "priority": "high"
+    },
+    {
+      "id": "UCXuqSBlHAE6Xw-yeJA0Tunw",
+      "name": "Linus Tech Tips",
+      "category": "tech",
+      "language": "en",
+      "style": "解说类",
+      "priority": "medium"
+    }
+  ],
+  "settings": {
+    "check_interval_minutes": 60,
+    "max_video_duration_minutes": 15,
+    "download_quality": "1080p",
+    "output_resolution": "1080x1920",
+    "output_fps": 30,
+    "tts_voice": "zh-CN-XiaoxiaoNeural",
+    "tts_speed": "+10%",
+    "subtitle_style": "双语",
+    "keep_original_ratio": 0.4,
+    "max_daily_videos": 3
+  }
+}
