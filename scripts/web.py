@@ -637,9 +637,13 @@ def main():
     """启动 Web 服务器"""
     import argparse
     
+    # 支持环境变量（Render.com 等云平台）
+    port = int(os.environ.get('PORT', 5000))
+    host = os.environ.get('HOST', '127.0.0.1')
+    
     parser = argparse.ArgumentParser()
-    parser.add_argument('--port', type=int, default=5000, help='端口号')
-    parser.add_argument('--host', default='127.0.0.1', help='绑定地址')
+    parser.add_argument('--port', type=int, default=port, help='端口号')
+    parser.add_argument('--host', default=host, help='绑定地址')
     args = parser.parse_args()
     
     print(f"🌐 启动 Web 管理界面")
