@@ -12,8 +12,32 @@
 - ✅ **AI 配音**: Edge-TTS 免费语音合成
 - ✅ **自动剪辑**: FFmpeg + MoviePy 视频合成
 - ✅ **多版本输出**: 完整版 + 短视频版
+- ✅ **批量处理**: 队列管理 + 并发处理
+- ✅ **Web 管理**: 可视化监控面板
 
 ## 🚀 快速开始
+
+### 方式 1: Web 管理界面（推荐）
+
+```bash
+cd youtube-automation
+source venv/bin/activate
+
+# 启动 Web 界面
+./start-web.sh
+# 或: python scripts/web.py
+
+# 打开浏览器访问
+open http://127.0.0.1:5000
+```
+
+Web 界面功能：
+- 📊 实时统计面板
+- 📋 可视化任务队列
+- ⚡ 一键开始/重试/清理
+- 📝 实时日志查看
+
+### 方式 2: 命令行模式
 
 ### 1. 安装依赖
 
@@ -77,23 +101,19 @@ python main.py --process ../downloads/频道名/video_info.json
 youtube-automation/
 ├── config/
 │   ├── channels.json          # 监控频道配置
+│   ├── queue.json            # 任务队列
 │   └── state.json            # 运行状态
 ├── downloads/                 # 下载的视频
-│   └── 频道名/
-│       ├── video_id.mp4
-│       ├── video_id.en.srt
-│       └── video_id_transcript.json
 ├── output/                    # 成品视频
-│   ├── 频道名_video_id_final.mp4
-│   ├── 频道名_video_id_short.mp4
-│   └── video_id_result.json
 ├── scripts/                   # 核心脚本
 │   ├── monitor.py            # 监控下载
-│   ├── transcribe.py         # 语音转录
-│   ├── rewrite.py            # 脚本重写
-│   ├── tts.py                # AI配音
-│   ├── edit.py               # 视频剪辑
-│   └── main.py               # 主控制器
+│   ├── batch.py              # 批量处理
+│   ├── web.py                # Web管理界面
+│   └── ...
+├── docs/                      # 文档
+│   ├── BATCH_GUIDE.md        # 批量处理指南
+│   └── WEB_GUIDE.md          # Web界面指南
+├── start-web.sh              # 启动Web界面
 └── requirements.txt
 ```
 
@@ -235,11 +255,16 @@ ffmpeg -version
 
 ## 📝 开发计划
 
-- [ ] Web 界面 (管理监控列表、预览结果)
+**已完成:**
+- [x] 单视频处理流程
+- [x] 批量处理 + 队列管理
+- [x] Web 管理界面 (可视化监控)
+
+**待完成:**
 - [ ] 自动发布到 B站/抖音
-- [ ] 多语言支持 (日语、韩语)
+- [ ] AI 高质量翻译 (Claude API)
 - [ ] GPU 加速 (CUDA/MPS)
-- [ ] 更智能的关键片段提取
+- [ ] 智能关键片段提取
 
 ## 📄 许可证
 
