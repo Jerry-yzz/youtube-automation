@@ -10,7 +10,12 @@ from pathlib import Path
 from typing import Dict
 
 import edge_tts
-from pydub import AudioSegment
+try:
+    from pydub import AudioSegment
+    HAS_PYDUB = True
+except ImportError:
+    HAS_PYDUB = False
+    print("⚠️  pydub 不可用，音频合并功能受限")
 
 
 class TTSGenerator:
@@ -90,8 +95,18 @@ class TTSGenerator:
         print(f"✅ 配音生成完成: {final_audio}")
         
         # 获取音频信息
-        audio = AudioSegment.from_mp3(final_audio)
-        duration_sec = len(audio) / 1000
+        if HAS_PYDUB:
+            audio = AudioSegment.from_mp3(final_audio)
+            duration_sec = len(audio) / 1000
+        else:
+            # 备用方案：使用 ffprobe
+            import subprocess
+            result = subprocess.run(
+                ['ffprobe', '-v', 'error', '-show_entries', 'format=duration',
+                 '-of', 'default=noprint_wrappers=1:nokey=1', str(final_audio)],
+                capture_output=True, text=True
+            )
+            duration_sec = float(result.stdout.strip())
         
         return {
             "audio_file": str(final_audio),
@@ -101,16 +116,32 @@ class TTSGenerator:
     
     def _merge_audio(self, audio_files: list, output_path: Path) -> Path:
         """合并多个音频文件"""
-        combined = AudioSegment.empty()
-        
-        for audio_file in audio_files:
-            segment = AudioSegment.from_mp3(audio_file)
-            combined += segment
+        if HAS_PYDUB:
+            combined = AudioSegment.empty()
+            for audio_file in audio_files:
+                segment = AudioSegment.from_mp3(audio_file)
+                combined += segment
+                audio_file.unlink()
+            combined.export(output_path, format="mp3")
+        else:
+            # 使用 FFmpeg 合并
+            import subprocess
+            # 创建临时文件列表
+            list_file = output_path.parent / "audio_list.txt"
+            with open(list_file, 'w') as f:
+                for af in audio_files:
+                    f.write(f"file '{af}'\n")
             
-            # 删除临时文件
-            audio_file.unlink()
+            subprocess.run([
+                'ffmpeg', '-y', '-f', 'concat', '-safe', '0',
+                '-i', str(list_file), '-c', 'copy', str(output_path)
+            ], check=True, capture_output=True)
+            
+            # 清理
+            list_file.unlink()
+            for af in audio_files:
+                af.unlink()
         
-        combined.export(output_path, format="mp3")
         return output_path
     
     @classmethod

@@ -1,0 +1,503 @@
+{
+  "id": "Zl_5LT2fzak",
+  "title": "Why the government drops flies on California",
+  "duration": 396.0,
+  "upload_date": "",
+  "url": "https://youtube.com/watch?v=Zl_5LT2fzak",
+  "channel_name": "Tom Scott",
+  "channel_category": "education",
+  "download_path": "downloads/Tom Scott",
+  "video_file": "Zl_5LT2fzak.mp4",
+  "subtitle_file": "Zl_5LT2fzak.en.srt",
+  "transcript": {
+    "text": " The Mediterranean fruit fly, or Medfly, is an invasive pest in California. Medflies lay their eggs inside fruit and breed incredibly fast. They can devastate crops. But today, and almost every day, aircraft hired by the California and Federal governments are going to drop millions of them over Southern California, and over the Los Angeles metro area specifically. There is a really good reason for this. California experienced recurring infestations from 1987 to 1994. So in 1994, California began a two-year test to determine if releases of sterile flies as a preventive measure would reduce the size and scope of the infestations. And during that two-year test period, California experienced zero infestations. So in 1996, the Medfly preventive release program began, and the program currently today is 1,750 square miles. So the plan is breed male flies in areas where it's safe to do so, because they're already established. Sterilize the flies when they're in the pupil stage with radiation and tag them with an ultraviolet marker die. To be clear, irradiating something does not make that thing radioactive, but it does make the flies sterile. Then the shift here hatched, bundled up into planes and dropped onto California, where the job is to outcompete any wild Medflies that have made it to the area. We maintain our colonies offshore in areas where Medfly is already established, because we don't want to risk that any flies escape our facility and start an infestation. We're sourcing approximately 24 million sterile males per day, seven days a week. Our staff inspect the flies for sterility, then they're poured into a hopper that sits above a volumizer. The volumizer measures out the desired amount of pupa, and it will distribute it around the perimeter of each tray. When the flies emerge from the pupa, they'll migrate to the center of the tray, where there are two pieces of agar, which will serve as their food and water source during incubation. So they're stacked into towers with our goal of placing one million pupa in each tower. Those towers are moved to an incubation room. After two days, most of the flies will start emerging. On the third day, we place one milliliter of gingerroot oil under each tower. Gingerroot oil contains a naturally occurring compound that increases the chance that those sterile males will have successful meetings. If female medflies that have arrived in shipping containers or the post or traveler's baggage mate with these, the eggs will never hatch, which means there's nothing burrowing through the fruit to destroy it and no population explosion. We will typically load six to 12 towers into a refrigeration trailer. The flies will enter a chill coma, so they're essentially immobilized. We have a specially engineered vacuum that will vacuum the empty pupa casings from the perimeter of each tray, but leave the flies in the center of the tray. We will process those adults and load them into the release box that's then transported to the aircraft. Those boxes contain anywhere from 50 to 130 pounds of flies depending on the release area and the release rate. It's approximately six to nine million flies. And while hundreds of millions of flies sounds like a huge amount, it's actually not that many over an area the size of Southern California. The aircraft are equipped with the release machine that has an AC unit that keeps the flies in a mobile state until release. Droptime can vary from 30 minutes to an hour. The aircraft are traveling at 161 miles per hour when they're releasing, so the volume of those flies are distributed fairly evenly throughout the target area. If you were to see the plane flying overhead, you would not see the flies falling from the shoots, especially at the altitudes that we release, which are typically around 2000 feet above ground level. Big numbers are scary, but I did the maths and they're aiming to have a density of about one sterile fruit fly every 20 to 40 square meters across thousands of square kilometers of Californian cities and farmland. That density is orders of magnitude less than all the insects already out there, and that includes the quarantine areas. We should talk about the quarantine areas. California deploys approximately a hundred thousand exotic fruit fly detection traps throughout the state. The insect detection traps are collected from the field and they're transported to our identification unit. The flies are screened under a UV light looking for the presence of the marker die, so we're able to identify and differentiate a sterile fly from a wild fly. If we detect two wild metflies within three miles of one another, or a larva, a pupa, or a mated female, we will consider that an infestation. And that trucker is a response, so there will be increased a delimitation trapping to identify exactly where that infestation's occurring. The rate of release of steriles will increase as well as possibly fruit removal within a particular area. As I record this, anyone growing fruit in more than 150 square kilometers of the LA metro area just can't legally sell it or even give it away to avoid the chance of spreading the infestation. There are other larger quarantine areas out in the farmland that makes up a lot of this region. In theory, there is a possible video titled, I released two million fruit flies over Los Angeles, and yes, I want to press that button. But unfortunately, there isn't a spare seat on the plane, and plus the quarantine area includes under and around the approach paths to Los Angeles International Airport, so flying it is not an easy job, and they do not want the distraction. But I can show you a shot from inside the release tubes as millions of fruit flies are slowly dropped over our life. We always want to have fresh viable flies distributed into those regions, so we're releasing every three to four days. The goal is to release sufficient numbers of sterile males into the environment to prevent any wild females that are introduced from finding a wild male and reproducing. So it's essentially biological birth control. Does it work? Well, in the area that dropping flies, there used to be seven or eight infestations a year on average. Each one needing quarantine and pesticides, a huge amount of effort. Since they started the program, about one a year. Compared to the cost if medflies got established here, it's a pretty good deal.",
+    "segments": [
+      {
+        "id": 0,
+        "start": 0.0,
+        "end": 4.48,
+        "text": "The Mediterranean fruit fly, or Medfly, is an invasive pest in California.",
+        "confidence": -0.166
+      },
+      {
+        "id": 1,
+        "start": 4.48,
+        "end": 9.28,
+        "text": "Medflies lay their eggs inside fruit and breed incredibly fast. They can devastate crops.",
+        "confidence": -0.166
+      },
+      {
+        "id": 2,
+        "start": 9.28,
+        "end": 13.12,
+        "text": "But today, and almost every day, aircraft hired by the California and Federal",
+        "confidence": -0.166
+      },
+      {
+        "id": 3,
+        "start": 13.12,
+        "end": 16.64,
+        "text": "governments are going to drop millions of them over Southern California,",
+        "confidence": -0.166
+      },
+      {
+        "id": 4,
+        "start": 16.64,
+        "end": 21.28,
+        "text": "and over the Los Angeles metro area specifically. There is a really good reason for this.",
+        "confidence": -0.166
+      },
+      {
+        "id": 5,
+        "start": 21.84,
+        "end": 28.24,
+        "text": "California experienced recurring infestations from 1987 to 1994. So in 1994,",
+        "confidence": -0.166
+      },
+      {
+        "id": 6,
+        "start": 28.24,
+        "end": 35.12,
+        "text": "California began a two-year test to determine if releases of sterile flies as a preventive measure",
+        "confidence": -0.119
+      },
+      {
+        "id": 7,
+        "start": 35.12,
+        "end": 40.08,
+        "text": "would reduce the size and scope of the infestations. And during that two-year test period,",
+        "confidence": -0.119
+      },
+      {
+        "id": 8,
+        "start": 40.08,
+        "end": 47.28,
+        "text": "California experienced zero infestations. So in 1996, the Medfly preventive release program began,",
+        "confidence": -0.119
+      },
+      {
+        "id": 9,
+        "start": 47.28,
+        "end": 52.08,
+        "text": "and the program currently today is 1,750 square miles.",
+        "confidence": -0.119
+      },
+      {
+        "id": 10,
+        "start": 52.08,
+        "end": 56.96,
+        "text": "So the plan is breed male flies in areas where it's safe to do so, because they're already",
+        "confidence": -0.119
+      },
+      {
+        "id": 11,
+        "start": 56.96,
+        "end": 61.84,
+        "text": "established. Sterilize the flies when they're in the pupil stage with radiation and tag them",
+        "confidence": -0.131
+      },
+      {
+        "id": 12,
+        "start": 61.84,
+        "end": 67.84,
+        "text": "with an ultraviolet marker die. To be clear, irradiating something does not make that thing radioactive,",
+        "confidence": -0.131
+      },
+      {
+        "id": 13,
+        "start": 67.84,
+        "end": 73.52,
+        "text": "but it does make the flies sterile. Then the shift here hatched, bundled up into planes and",
+        "confidence": -0.131
+      },
+      {
+        "id": 14,
+        "start": 73.52,
+        "end": 78.72,
+        "text": "dropped onto California, where the job is to outcompete any wild Medflies that have made it to the area.",
+        "confidence": -0.131
+      },
+      {
+        "id": 15,
+        "start": 78.72,
+        "end": 84.8,
+        "text": "We maintain our colonies offshore in areas where Medfly is already established,",
+        "confidence": -0.131
+      },
+      {
+        "id": 16,
+        "start": 84.8,
+        "end": 89.84,
+        "text": "because we don't want to risk that any flies escape our facility and start an infestation.",
+        "confidence": -0.07
+      },
+      {
+        "id": 17,
+        "start": 89.84,
+        "end": 96.96,
+        "text": "We're sourcing approximately 24 million sterile males per day, seven days a week. Our staff inspect",
+        "confidence": -0.07
+      },
+      {
+        "id": 18,
+        "start": 96.96,
+        "end": 102.32,
+        "text": "the flies for sterility, then they're poured into a hopper that sits above a volumizer.",
+        "confidence": -0.07
+      },
+      {
+        "id": 19,
+        "start": 102.32,
+        "end": 108.32,
+        "text": "The volumizer measures out the desired amount of pupa, and it will distribute it around the perimeter",
+        "confidence": -0.07
+      },
+      {
+        "id": 20,
+        "start": 108.32,
+        "end": 113.76,
+        "text": "of each tray. When the flies emerge from the pupa, they'll migrate to the center of the tray,",
+        "confidence": -0.07
+      },
+      {
+        "id": 21,
+        "start": 113.76,
+        "end": 119.04,
+        "text": "where there are two pieces of agar, which will serve as their food and water source during incubation.",
+        "confidence": -0.1
+      },
+      {
+        "id": 22,
+        "start": 119.04,
+        "end": 124.48,
+        "text": "So they're stacked into towers with our goal of placing one million pupa in each tower.",
+        "confidence": -0.1
+      },
+      {
+        "id": 23,
+        "start": 124.48,
+        "end": 130.32,
+        "text": "Those towers are moved to an incubation room. After two days, most of the flies will start",
+        "confidence": -0.1
+      },
+      {
+        "id": 24,
+        "start": 130.32,
+        "end": 136.08,
+        "text": "emerging. On the third day, we place one milliliter of gingerroot oil under each tower.",
+        "confidence": -0.1
+      },
+      {
+        "id": 25,
+        "start": 136.08,
+        "end": 142.24,
+        "text": "Gingerroot oil contains a naturally occurring compound that increases the",
+        "confidence": -0.1
+      },
+      {
+        "id": 26,
+        "start": 142.24,
+        "end": 146.56,
+        "text": "chance that those sterile males will have successful meetings.",
+        "confidence": -0.132
+      },
+      {
+        "id": 27,
+        "start": 146.56,
+        "end": 151.36,
+        "text": "If female medflies that have arrived in shipping containers or the post or traveler's baggage",
+        "confidence": -0.132
+      },
+      {
+        "id": 28,
+        "start": 151.36,
+        "end": 155.52,
+        "text": "mate with these, the eggs will never hatch, which means there's nothing burrowing through the fruit",
+        "confidence": -0.132
+      },
+      {
+        "id": 29,
+        "start": 155.52,
+        "end": 162.48,
+        "text": "to destroy it and no population explosion. We will typically load six to 12 towers into a refrigeration",
+        "confidence": -0.132
+      },
+      {
+        "id": 30,
+        "start": 162.48,
+        "end": 167.84,
+        "text": "trailer. The flies will enter a chill coma, so they're essentially immobilized. We have a",
+        "confidence": -0.132
+      },
+      {
+        "id": 31,
+        "start": 167.84,
+        "end": 173.44,
+        "text": "specially engineered vacuum that will vacuum the empty pupa casings from the perimeter of each tray,",
+        "confidence": -0.098
+      },
+      {
+        "id": 32,
+        "start": 173.44,
+        "end": 179.2,
+        "text": "but leave the flies in the center of the tray. We will process those adults and load them into the",
+        "confidence": -0.098
+      },
+      {
+        "id": 33,
+        "start": 179.2,
+        "end": 187.12,
+        "text": "release box that's then transported to the aircraft. Those boxes contain anywhere from 50 to 130 pounds",
+        "confidence": -0.098
+      },
+      {
+        "id": 34,
+        "start": 187.12,
+        "end": 194.32,
+        "text": "of flies depending on the release area and the release rate. It's approximately six to nine million",
+        "confidence": -0.098
+      },
+      {
+        "id": 35,
+        "start": 195.28,
+        "end": 201.44,
+        "text": "flies. And while hundreds of millions of flies sounds like a huge amount, it's actually not that many",
+        "confidence": -0.124
+      },
+      {
+        "id": 36,
+        "start": 201.44,
+        "end": 206.64,
+        "text": "over an area the size of Southern California. The aircraft are equipped with the release machine",
+        "confidence": -0.124
+      },
+      {
+        "id": 37,
+        "start": 206.64,
+        "end": 213.84,
+        "text": "that has an AC unit that keeps the flies in a mobile state until release. Droptime can vary from",
+        "confidence": -0.124
+      },
+      {
+        "id": 38,
+        "start": 213.84,
+        "end": 221.52,
+        "text": "30 minutes to an hour. The aircraft are traveling at 161 miles per hour when they're releasing, so",
+        "confidence": -0.124
+      },
+      {
+        "id": 39,
+        "start": 221.52,
+        "end": 226.64,
+        "text": "the volume of those flies are distributed fairly evenly throughout the target area. If you were",
+        "confidence": -0.1
+      },
+      {
+        "id": 40,
+        "start": 226.64,
+        "end": 231.76,
+        "text": "to see the plane flying overhead, you would not see the flies falling from the shoots, especially at",
+        "confidence": -0.1
+      },
+      {
+        "id": 41,
+        "start": 231.76,
+        "end": 238.48,
+        "text": "the altitudes that we release, which are typically around 2000 feet above ground level. Big numbers",
+        "confidence": -0.1
+      },
+      {
+        "id": 42,
+        "start": 238.48,
+        "end": 243.2,
+        "text": "are scary, but I did the maths and they're aiming to have a density of about one sterile fruit fly",
+        "confidence": -0.1
+      },
+      {
+        "id": 43,
+        "start": 243.2,
+        "end": 250.48,
+        "text": "every 20 to 40 square meters across thousands of square kilometers of Californian cities and farmland.",
+        "confidence": -0.1
+      },
+      {
+        "id": 44,
+        "start": 250.48,
+        "end": 255.12,
+        "text": "That density is orders of magnitude less than all the insects already out there, and that includes",
+        "confidence": -0.071
+      },
+      {
+        "id": 45,
+        "start": 255.12,
+        "end": 260.56,
+        "text": "the quarantine areas. We should talk about the quarantine areas. California deploys approximately",
+        "confidence": -0.071
+      },
+      {
+        "id": 46,
+        "start": 260.56,
+        "end": 266.08,
+        "text": "a hundred thousand exotic fruit fly detection traps throughout the state. The insect detection traps",
+        "confidence": -0.071
+      },
+      {
+        "id": 47,
+        "start": 266.08,
+        "end": 271.36,
+        "text": "are collected from the field and they're transported to our identification unit. The flies are",
+        "confidence": -0.071
+      },
+      {
+        "id": 48,
+        "start": 271.36,
+        "end": 277.6,
+        "text": "screened under a UV light looking for the presence of the marker die, so we're able to identify",
+        "confidence": -0.071
+      },
+      {
+        "id": 49,
+        "start": 277.6,
+        "end": 283.76,
+        "text": "and differentiate a sterile fly from a wild fly. If we detect two wild metflies within three",
+        "confidence": -0.129
+      },
+      {
+        "id": 50,
+        "start": 283.76,
+        "end": 291.6,
+        "text": "miles of one another, or a larva, a pupa, or a mated female, we will consider that an infestation.",
+        "confidence": -0.129
+      },
+      {
+        "id": 51,
+        "start": 291.6,
+        "end": 297.2,
+        "text": "And that trucker is a response, so there will be increased a delimitation trapping to identify",
+        "confidence": -0.129
+      },
+      {
+        "id": 52,
+        "start": 297.2,
+        "end": 304.16,
+        "text": "exactly where that infestation's occurring. The rate of release of steriles will increase as well as",
+        "confidence": -0.129
+      },
+      {
+        "id": 53,
+        "start": 304.16,
+        "end": 310.4,
+        "text": "possibly fruit removal within a particular area. As I record this, anyone growing fruit in more than",
+        "confidence": -0.12
+      },
+      {
+        "id": 54,
+        "start": 310.4,
+        "end": 316.0,
+        "text": "150 square kilometers of the LA metro area just can't legally sell it or even give it away",
+        "confidence": -0.12
+      },
+      {
+        "id": 55,
+        "start": 316.0,
+        "end": 320.16,
+        "text": "to avoid the chance of spreading the infestation. There are other larger quarantine areas out in the",
+        "confidence": -0.12
+      },
+      {
+        "id": 56,
+        "start": 320.16,
+        "end": 325.44,
+        "text": "farmland that makes up a lot of this region. In theory, there is a possible video titled, I released",
+        "confidence": -0.12
+      },
+      {
+        "id": 57,
+        "start": 325.44,
+        "end": 330.08,
+        "text": "two million fruit flies over Los Angeles, and yes, I want to press that button. But unfortunately,",
+        "confidence": -0.12
+      },
+      {
+        "id": 58,
+        "start": 330.16,
+        "end": 334.96,
+        "text": "there isn't a spare seat on the plane, and plus the quarantine area includes under and around the",
+        "confidence": -0.112
+      },
+      {
+        "id": 59,
+        "start": 334.96,
+        "end": 339.44,
+        "text": "approach paths to Los Angeles International Airport, so flying it is not an easy job, and they do",
+        "confidence": -0.112
+      },
+      {
+        "id": 60,
+        "start": 339.44,
+        "end": 344.16,
+        "text": "not want the distraction. But I can show you a shot from inside the release tubes as millions of",
+        "confidence": -0.112
+      },
+      {
+        "id": 61,
+        "start": 344.16,
+        "end": 350.4,
+        "text": "fruit flies are slowly dropped over our life. We always want to have fresh viable flies distributed",
+        "confidence": -0.112
+      },
+      {
+        "id": 62,
+        "start": 350.4,
+        "end": 356.4,
+        "text": "into those regions, so we're releasing every three to four days. The goal is to release sufficient",
+        "confidence": -0.112
+      },
+      {
+        "id": 63,
+        "start": 356.4,
+        "end": 362.32,
+        "text": "numbers of sterile males into the environment to prevent any wild females that are introduced from",
+        "confidence": -0.137
+      },
+      {
+        "id": 64,
+        "start": 362.32,
+        "end": 367.84,
+        "text": "finding a wild male and reproducing. So it's essentially biological birth control.",
+        "confidence": -0.137
+      },
+      {
+        "id": 65,
+        "start": 368.4,
+        "end": 373.12,
+        "text": "Does it work? Well, in the area that dropping flies, there used to be seven or eight infestations a",
+        "confidence": -0.137
+      },
+      {
+        "id": 66,
+        "start": 373.12,
+        "end": 378.24,
+        "text": "year on average. Each one needing quarantine and pesticides, a huge amount of effort. Since they",
+        "confidence": -0.137
+      },
+      {
+        "id": 67,
+        "start": 378.24,
+        "end": 383.44,
+        "text": "started the program, about one a year. Compared to the cost if medflies got established here,",
+        "confidence": -0.137
+      },
+      {
+        "id": 68,
+        "start": 383.44,
+        "end": 393.44,
+        "text": "it's a pretty good deal.",
+        "confidence": -0.539
+      }
+    ],
+    "language": "en",
+    "duration": 393.44
+  },
+  "transcript_file": "Zl_5LT2fzak_transcript.json"
+}

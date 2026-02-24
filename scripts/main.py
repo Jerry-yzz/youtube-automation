@@ -1,183 +1,216 @@
 #!/usr/bin/env python3
 """
-YouTube 自动化二创 - 主控制器
-免费方案 MVP 版
+YouTube 自动化二创 - 主控制器 (支持批量处理)
 """
 
 import json
 import sys
 from pathlib import Path
+from typing import List, Dict
 
 # 导入各模块
 from monitor import YouTubeMonitor
-from transcribe import Transcriber
-from rewrite import ScriptRewriter
-from tts import TTSGenerator
-from edit import VideoEditor
+from batch import BatchProcessor
 
 
-class YouTubeAutomation:
-    """YouTube 自动化主控制器"""
+def process_single_video(video_info: dict) -> Path:
+    """
+    处理单个视频的完整流程（兼容旧版）
+    """
+    from transcribe import Transcriber
+    from rewrite import ScriptRewriter
+    from tts import TTSGenerator
+    from edit import VideoEditor
     
-    def __init__(self):
-        self.monitor = YouTubeMonitor()
-        self.transcriber = None  # 延迟加载（模型较大）
-        self.rewriter = ScriptRewriter()
-        self.tts = TTSGenerator()
-        self.editor = VideoEditor()
-        
-        self.output_dir = Path("output")
-        self.output_dir.mkdir(exist_ok=True)
+    video_id = video_info["id"]
+    channel_name = video_info["channel_name"]
     
-    def process_single_video(self, video_info: dict) -> Path:
-        """
-        处理单个视频的完整流程
-        """
-        video_id = video_info["id"]
-        channel_name = video_info["channel_name"]
+    print(f"\n{'='*60}")
+    print(f"🎬 开始处理: {video_info['title'][:50]}")
+    print(f"{'='*60}")
+    
+    # Step 1: 转录
+    print("\n[1/4] 语音转录...")
+    transcriber = Transcriber(model_size='base')
+    video_info = transcriber.transcribe_video(video_info)
+    print(f"   转录完成: {len(video_info['transcript']['segments'])} 段文字")
+    
+    # 保存
+    with open(Path(video_info['download_path']) / 'video_info.json', 'w') as f:
+        json.dump(video_info, f, indent=2)
+    
+    # Step 2: 重写脚本
+    print("\n[2/4] AI重写脚本...")
+    rewriter = ScriptRewriter()
+    script = rewriter.rewrite_for_video(video_info['transcript'], video_info)
+    script_dir = Path(video_info['download_path']) / 'script'
+    rewriter.save_script(script, script_dir)
+    print(f"   脚本字数: {script['word_count']} 字")
+    
+    # Step 3: TTS配音
+    print("\n[3/4] TTS配音...")
+    tts = TTSGenerator()
+    audio_info = tts.generate_from_script(script, Path(video_info['download_path']))
+    print(f"   配音时长: {audio_info['duration']:.1f} 秒")
+    
+    # Step 4: 视频剪辑
+    print("\n[4/4] 视频剪辑...")
+    editor = VideoEditor()
+    video_file = Path(video_info['download_path']) / video_info['video_file']
+    output_path = Path(f"output/{channel_name}_{video_id}_final.mp4")
+    output_path.parent.mkdir(exist_ok=True)
+    
+    final_video = editor.create_video(video_file, audio_info, video_info, output_path)
+    
+    print()
+    print('='*60)
+    print('✅ 处理完成!')
+    print(f'成品: {final_video}')
+    print('='*60)
+    
+    return final_video
+
+
+def batch_download_and_process(channel_name: str = None, max_videos: int = 3):
+    """
+    批量下载并处理视频
+    """
+    monitor = YouTubeMonitor()
+    processor = BatchProcessor()
+    
+    print(f"🚀 批量处理模式")
+    print(f"   最大视频数: {max_videos}")
+    print()
+    
+    # 获取所有频道的视频
+    all_new_videos = []
+    
+    for channel in monitor.channels:
+        if channel_name and channel['name'] != channel_name:
+            continue
         
-        print(f"\n{'='*60}")
-        print(f"🎬 开始处理: {video_info['title'][:50]}")
-        print(f"{'='*60}")
+        print(f"🔍 检查频道: {channel['name']}")
+        videos = monitor.get_channel_videos(channel['id'])
         
-        # Step 1: 转录 (如果还没有)
-        download_path = Path(video_info["download_path"])
-        transcript_file = download_path / f"{video_id}_transcript.json"
+        for video in videos[:5]:  # 每个频道最多取前5个
+            # 检查是否已处理过
+            if not any(t.video_id == video['id'] for t in processor.queue):
+                video_info = {
+                    **video,
+                    'channel_name': channel['name'],
+                    'channel_category': channel['category']
+                }
+                all_new_videos.append(video_info)
+    
+    if not all_new_videos:
+        print("\n⚠️ 没有发现新视频")
+        return
+    
+    # 限制数量
+    all_new_videos = all_new_videos[:max_videos]
+    
+    print(f"\n📥 发现 {len(all_new_videos)} 个新视频")
+    print()
+    
+    # 先下载所有视频
+    print("="*60)
+    print("📥 阶段 1: 下载视频")
+    print("="*60)
+    
+    downloaded_videos = []
+    for video_info in all_new_videos:
+        print(f"\n下载: {video_info['title'][:50]}...")
+        download_path = monitor.download_video(video_info['id'], video_info['channel_name'])
         
-        if not transcript_file.exists():
-            print("\n[1/5] 语音转录...")
-            if not self.transcriber:
-                self.transcriber = Transcriber(model_size="base")
+        if download_path:
+            video_info['download_path'] = str(download_path)
+            video_info['video_file'] = f"{video_info['id']}.mp4"
             
-            video_info = self.transcriber.transcribe_video(video_info)
+            # 保存视频信息
+            with open(download_path / 'video_info.json', 'w') as f:
+                json.dump(video_info, f, indent=2)
+            
+            downloaded_videos.append(video_info)
+            print(f"✅ 下载成功")
         else:
-            print("\n[1/5] 加载已有转录...")
-            with open(transcript_file, 'r', encoding='utf-8') as f:
-                video_info["transcript"] = json.load(f)
-        
-        # Step 2: 重写脚本
-        print("\n[2/5] AI重写脚本...")
-        script = self.rewriter.rewrite_for_video(
-            video_info["transcript"],
-            video_info
-        )
-        
-        script_dir = download_path / "script"
-        self.rewriter.save_script(script, script_dir)
-        
-        # Step 3: 生成配音
-        print("\n[3/5] TTS配音...")
-        audio_info = self.tts.generate_from_script(script, download_path)
-        
-        # Step 4: 视频剪辑
-        print("\n[4/5] 视频剪辑...")
-        video_file = download_path / video_info["video_file"]
-        
-        final_output = self.output_dir / f"{channel_name}_{video_id}_final.mp4"
-        
-        self.editor.create_video(
-            video_file,
-            audio_info,
-            video_info,
-            final_output
-        )
-        
-        # Step 5: 生成短视频版（可选）
-        print("\n[5/5] 生成短视频版...")
-        short_output = self.output_dir / f"{channel_name}_{video_id}_short.mp4"
-        
-        try:
-            self.editor.create_short_version(
-                video_file,
-                script["key_moments"],
-                short_output,
-                max_duration=60
-            )
-        except Exception as e:
-            print(f"   短视频生成失败: {e}")
-            short_output = None
-        
-        # 保存处理信息
-        result = {
-            "video_id": video_id,
-            "title": video_info["title"],
-            "channel": channel_name,
-            "final_video": str(final_output),
-            "short_video": str(short_output) if short_output else None,
-            "script_file": str(script_dir / "script_cn.txt"),
-            "duration": audio_info["duration"],
-            "word_count": script["word_count"]
-        }
-        
-        result_file = self.output_dir / f"{video_id}_result.json"
-        with open(result_file, 'w', encoding='utf-8') as f:
-            json.dump(result, f, indent=2, ensure_ascii=False)
-        
-        print(f"\n{'='*60}")
-        print(f"✅ 处理完成!")
-        print(f"   完整版: {final_output}")
-        if short_output:
-            print(f"   短视频: {short_output}")
-        print(f"{'='*60}")
-        
-        return final_output
+            print(f"❌ 下载失败")
     
-    def run(self):
-        """
-        运行完整流程
-        """
-        print("🚀 YouTube 自动化二创系统启动 (免费版 MVP)")
-        print("="*60)
-        
-        # Step 1: 监控下载
-        print("\n📥 Step 1: 监控并下载新视频...")
-        new_videos = self.monitor.check_and_download()
-        
-        if not new_videos:
-            print("\n⚠️ 没有发现新视频")
-            return
-        
-        print(f"\n发现 {len(new_videos)} 个新视频")
-        
-        # Step 2-5: 处理每个视频
-        results = []
-        for video_info in new_videos:
-            try:
-                output = self.process_single_video(video_info)
-                results.append(output)
-            except Exception as e:
-                print(f"\n❌ 处理视频失败: {e}")
-                import traceback
-                traceback.print_exc()
-        
-        # 总结
-        print(f"\n{'='*60}")
-        print(f"📊 本次处理完成: {len(results)}/{len(new_videos)} 个视频")
-        print(f"{'='*60}")
-        
-        for r in results:
-            print(f"  ✅ {r}")
-        
-        return results
+    print(f"\n📊 下载完成: {len(downloaded_videos)}/{len(all_new_videos)}")
+    
+    # 添加到批量处理队列
+    print("\n" + "="*60)
+    print("🔄 阶段 2: 添加到处理队列")
+    print("="*60)
+    
+    for video_info in downloaded_videos:
+        processor.add_task(video_info)
+    
+    # 启动批量处理
+    print("\n" + "="*60)
+    print("🎬 阶段 3: 批量处理")
+    print("="*60)
+    
+    processor.start()
+    
+    return processor.get_status()
 
 
 def main():
     """主入口"""
-    automation = YouTubeAutomation()
+    import argparse
     
-    if len(sys.argv) > 1 and sys.argv[1] == "--process":
-        # 处理已下载的视频
-        if len(sys.argv) < 3:
-            print("用法: python main.py --process <视频信息JSON路径>")
-            sys.exit(1)
-        
-        with open(sys.argv[2], 'r', encoding='utf-8') as f:
+    parser = argparse.ArgumentParser(description='YouTube 自动化二创')
+    parser.add_argument('--process', metavar='PATH', help='处理单个视频')
+    parser.add_argument('--batch', action='store_true', help='批量模式')
+    parser.add_argument('--channel', help='指定频道（批量模式）')
+    parser.add_argument('--max', type=int, default=3, help='最大视频数（默认3）')
+    parser.add_argument('--status', action='store_true', help='查看队列状态')
+    
+    args = parser.parse_args()
+    
+    if args.status:
+        processor = BatchProcessor()
+        status = processor.get_status()
+        print("\n📊 队列状态")
+        print(f"  总计: {status['total']}")
+        for key, val in status.items():
+            if key not in ['total', 'running'] and val > 0:
+                print(f"  {key}: {val}")
+    
+    elif args.batch:
+        # 批量模式
+        batch_download_and_process(args.channel, args.max)
+    
+    elif args.process:
+        # 单视频模式
+        with open(args.process, 'r', encoding='utf-8') as f:
             video_info = json.load(f)
-        
-        automation.process_single_video(video_info)
+        process_single_video(video_info)
+    
     else:
-        # 完整流程
-        automation.run()
+        # 默认：监控并处理单个（兼容旧版）
+        print("🚀 YouTube 自动化二创系统")
+        print("="*60)
+        print()
+        print("用法:")
+        print("  python main.py                    # 单视频模式")
+        print("  python main.py --batch            # 批量模式")
+        print("  python main.py --batch --max 5    # 批量处理5个视频")
+        print("  python main.py --status           # 查看队列状态")
+        print()
+        
+        # 运行单视频模式
+        monitor = YouTubeMonitor()
+        new_videos = monitor.check_and_download()
+        
+        if new_videos:
+            for video_info in new_videos:
+                try:
+                    process_single_video(video_info)
+                except Exception as e:
+                    print(f"\n❌ 处理失败: {e}")
+                    import traceback
+                    traceback.print_exc()
 
 
 if __name__ == "__main__":
